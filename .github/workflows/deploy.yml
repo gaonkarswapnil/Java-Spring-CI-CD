@@ -27,6 +27,11 @@ jobs:
       - name: Build Jar
         run: ./mvnw clean package -DskipTests
 
+      - name: Get API Version
+        run: |
+          version=$(mvn help:evaluate -Dexpression=api.version -q -DforceStdout)
+          echo "API_VERSION=$version" >> $GITHUB_ENV
+
       - name: Build Docker image
         run: docker build -t ${{ secrets.DOCKER_USERNAME }}/${{ env.app-image }}:latest .
 

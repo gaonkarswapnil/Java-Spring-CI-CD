@@ -42,4 +42,4 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Push Docker image
-        run: docker push ${{ secrets.DOCKER_USERNAME }}/${{ env.app-image }}:latest
+        run: docker push ${{ secrets.DOCKER_USERNAME }}/${{ env.app-image }}:${{ env.API_VERSION }}

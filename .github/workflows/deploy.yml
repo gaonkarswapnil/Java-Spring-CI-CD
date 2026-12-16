@@ -3,7 +3,7 @@ name: Deploy
 on:
   push:
     branches:
-      - maingit
+      - main
 
 env:
   app-image: springboot-app

@@ -21,6 +21,9 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Run all Tests
+        run: ./mvnw test
+
       - name: Build Jar
         run: ./mvnw clean package -DskipTests
 
